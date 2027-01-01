@@ -1,0 +1,9 @@
+#!/bin/sh
+# Launch Neural DSP Quad Cortex Control under Wine.
+# The LD_PRELOAD shim works around the Quad Cortex stalling HID output reports
+# (see ~/.local/lib/quad-cortex/qc_hid_shim.c).
+export WINEPREFIX="$HOME/.local/share/wineprefixes/cortexcontrol"
+export WINEDEBUG="${WINEDEBUG:--all}"
+export LD_PRELOAD="$HOME/.local/lib/quad-cortex/qc_hid_shim.so${LD_PRELOAD:+:$LD_PRELOAD}"
+cd "$WINEPREFIX/drive_c/Program Files/Neural DSP/Quad Cortex Control" || exit 1
+exec wine "Quad Cortex Control.exe" "$@"

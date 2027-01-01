@@ -1,0 +1,2 @@
+# Neural DSP Quad Cortex: let the logged-in user open the HID control interface (Cortex Control under Wine)
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="152a", ATTRS{idProduct}=="880a", TAG+="uaccess"

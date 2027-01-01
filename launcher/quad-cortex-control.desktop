@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Quad Cortex Control
+Exec=/home/YOUR_USER/.local/bin/quad-cortex-control
+Type=Application
+StartupNotify=true
+Path=/home/YOUR_USER/.local/share/wineprefixes/cortexcontrol/drive_c/Program Files/Neural DSP/Quad Cortex Control
+Icon=404A_Quad Cortex Control.0
+StartupWMClass=quad cortex control.exe
