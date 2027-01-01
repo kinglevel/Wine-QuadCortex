@@ -1,8 +1,38 @@
 # Quad Cortex Control on Linux (Wine)
 
-How to run Neural DSP's **Quad Cortex Control** desktop editor on Linux under Wine, connected to a Quad Cortex over USB.
+A community guide to running Neural DSP's **Quad Cortex Control** desktop editor on Linux under Wine, connected to a Quad Cortex over USB.
 
-Out of the box it fails in three separate ways. Each needs its own fix:
+Neural DSP ships Cortex Control for Windows and macOS only. If you play a Quad Cortex and run Linux, this repo is for you: it contains everything needed to get the editor working, and explains why each piece is there so you can fix it yourself when something changes.
+
+New to Wine? You do not have to follow this by hand. See [The easy way](#the-easy-way-let-an-ai-assistant-do-it) below.
+
+Got it working on a different distro, GPU or app version? Please [tell us](#contributing). Every report makes this guide more useful for the next person.
+
+## The easy way: let an AI assistant do it
+
+The recommended route for new users is to let an AI coding assistant such as [Claude Code](https://claude.com/claude-code) do the setup for you. This guide was worked out that way, and the steps differ slightly between distributions, so an assistant that can look at *your* system will get you there faster than copy-pasting commands.
+
+1. Install Claude Code (or another assistant that can run commands on your machine).
+2. Download the `Quad Cortex Control` Windows installer from Neural DSP's downloads page.
+3. Open the assistant in a terminal and point it at this repo:
+
+   ```
+   Set up Quad Cortex Control under Wine on this machine by following
+   https://github.com/kinglevel/Wine-QuadCortex
+   The installer is in ~/Downloads. My Quad Cortex is connected over USB.
+   ```
+
+The assistant will read this README, adapt the package names to your distribution, and walk through the steps. A few things to know:
+
+- It will ask for your approval before running commands. Read what it proposes, especially anything using `sudo` (the udev rule in step 1 needs it).
+- If something goes wrong, tell it what you see ("the window is black", "stuck on connecting"). The [Troubleshooting](#troubleshooting) section gives it what it needs to diagnose the problem.
+- If it finds a fix that is not in this guide, ask it to help you open an issue or pull request here.
+
+Prefer to do it yourself? The full manual steps are below, and nothing in them requires an AI.
+
+## What goes wrong, and why
+
+Out of the box the app fails in three separate ways. Each needs its own fix:
 
 | # | Symptom | Cause | Fix |
 |---|---------|-------|-----|
@@ -205,6 +235,17 @@ These have not been tried in this setup, so nothing is claimed either way:
 - Native Wayland Wine driver (this setup runs through XWayland)
 - Non-NVIDIA GPUs
 - Using the Quad Cortex as an audio interface from inside Wine
+
+## Contributing
+
+This is a community effort and contributions of any size are welcome. You do not need to write code to help.
+
+- **It worked for you?** Open an issue titled "Works on ..." with your distribution, Wine version, GPU and Cortex Control version. That is how the [Tested with](#tested-with) table grows.
+- **It did not work?** Open an issue with what you saw, the output of a [debug run](#troubleshooting), and the same version details. Please remove anything personal from logs before posting.
+- **You tried something from the [untested list](#not-covered--untested)?** Tell us how it went, good or bad.
+- **You have a fix or an improvement?** Pull requests are welcome, including small ones such as package names for another distribution or clearer wording.
+
+Questions are fine too. If something in this guide is confusing, that is a bug in the guide.
 
 ## Uninstall
 
